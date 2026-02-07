@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Kelas 5A - Sekolah Dasar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset dan variabel warna */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --light-color: #f9f9f9;
+            --dark-color: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f0f8ff;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header dan Navigasi */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(52, 152, 219, 0.8), rgba(46, 204, 113, 0.8)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Bagian Umum */
+        section {
+            padding: 2rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            font-size: 2rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* Tentang Kelas */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .class-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .info-item {
+            background-color: #e8f4fc;
+            padding: 0.8rem;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .info-item i {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+        
+        /* Jadwal */
+        .schedule-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* Pengumuman */
+        .announcements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .announcement-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        .announcement-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .announcement-date {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Galeri */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            box-shadow: var(--shadow);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Guru */
+        .teachers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .teacher-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .teacher-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 5px solid #f0f8ff;
+        }
+        
+        .teacher-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .teacher-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p, .footer-section ul {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .about-content, .announcements, .teachers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>Kelas 5A</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> Tentang</a></li>
+                    <li><a href="#schedule"><i class="fas fa-calendar-alt"></i> Jadwal</a></li>
+                    <li><a href="#announcements"><i class="fas fa-bullhorn"></i> Pengumuman</a></li>
+                    <li><a href="#gallery"><i class="fas fa-images"></i> Galeri</a></li>
+                    <li><a href="#teachers"><i class="fas fa-chalkboard-teacher"></i> Guru</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Selamat Datang di Website Kelas 5A</h2>
+            <p>Website resmi kelas 5A Sekolah Dasar Merdeka. Temukan informasi terbaru tentang kegiatan kelas, jadwal pelajaran, pengumuman, dan foto-foto kegiatan siswa.</p>
+        </div>
+    </section>
+
+    <!-- Tentang Kelas -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Kelas 5A</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Kelas 5A - Generasi Cerdas dan Kreatif</h3>
+                    <p>Kelas 5A terdiri dari 26 siswa yang penuh semangat dalam belajar dan berprestasi. Kami adalah kelas dengan semangat kebersamaan yang tinggi dan selalu mendukung satu sama lain.</p>
+                    <p>Visi kelas kami: "Menjadi kelas unggul yang berprestasi dalam akademik dan non-akademik dengan karakter yang baik."</p>
+                    <div class="class-info">
+                        <div class="info-item">
+                            <i class="fas fa-users"></i>
+                            <span><strong>Jumlah Siswa:</strong> 26 siswa</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-user-tie"></i>
+                            <span><strong>Wali Kelas:</strong> Ibu Sri Utami, S.Pd.</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-door-open"></i>
+                            <span><strong>Ruangan:</strong> 5A (Lantai 2)</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-trophy"></i>
+                            <span><strong>Moto:</strong> Belajar, Bermain, Berprestasi!</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Struktur Pengurus Kelas</h3>
+                    <ul>
+                        <li><strong>Ketua Kelas:</strong> Faeyza Sakhi El Azzam</li>
+                        <li><strong>Wakil Ketua:</strong> Ahmad Bilal</li>
+                        <li><strong>Sekretaris:</strong> Kelfin Alfando & Siti Rosdiana</li>
+                        <li><strong>Bendahara:</strong> Ingga & Halisyah Zaskia Viendro</li>
+                        <li><strong>Koordinator Kebersihan:</strong> Joko Wijaya</li>
+                        <li><strong>Koordinator Piket:</strong> Maya Sari</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jadwal Pelajaran -->
+    <section id="schedule">
+        <div class="container">
+            <h2 class="section-title">Jadwal Pelajaran</h2>
+            <div class="schedule-container">
+                <p>Jadwal pelajaran Kelas 5A semester genap tahun ajaran 2023/2024:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hari</th>
+                            <th>Pelajaran 1</th>
+                            <th>Pelajaran 2</th>
+                            <th>Pelajaran 3</th>
+                            <th>Pelajaran 4</th>
+                            <th>Pelajaran 5</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Senin</td>
+                            <td>PPKN</td>
+                            <td>Istirahat</td>
+                            <td>Matematika</td>
+                            <td>Istirahat</td>
+                            <td>PAI(Pendidikan Agama Islam</td>
+                        </tr>
+                        <tr>
+                            <td>Selasa</td>
+                            <td>Bahasa Indonesia</td>
+                            <td>Matematika</td>
+                            <td>IPS</td>
+                            <td>Pend. Kewarganegaraan</td>
+                            <td>Bahasa Inggris</td>
+                        </tr>
+                        <tr>
+                            <td>Rabu</td>
+                            <td>IPA</td>
+                            <td>Matematika</td>
+                            <td>Bahasa Indonesia</td>
+                            <td>Pend. Agama</td>
+                            <td>Prakarya</td>
+                        </tr>
+                        <tr>
+                            <td>Kamis</td>
+                            <td>Matematika</td>
+                            <td>IPS</td>
+                            <td>Bahasa Indonesia</td>
+                            <td>Olahraga</td>
+                            <td>Bahasa Inggris</td>
+                        </tr>
+                        <tr>
+                            <td>Jumat</td>
+                            <td>IPA</td>
+                            <td>Bahasa Indonesia</td>
+                            <td>Matematika</td>
+                            <td>Seni Budaya</td>
+                            <td>Pend. Agama</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengumuman -->
+    <section id="announcements">
+        <div class="container">
+            <h2 class="section-title">Pengumuman Terbaru</h2>
+            <div class="announcements">
+                <div class="announcement-card">
+                    <h3>Ujian Tengah Semester</h3>
+                    <div class="announcement-date"><i class="far fa-calendar"></i> 15 Maret 2024</div>
+                    <p>Ujian Tengah Semester akan dilaksanakan mulai tanggal 18-22 Maret 2024. Semua siswa diharapkan mempersiapkan diri dengan baik.</p>
+                </div>
+                <div class="announcement-card">
+                    <h3>Kegiatan Field Trip</h3>
+                    <div class="announcement-date"><i class="far fa-calendar"></i> 10 Maret 2024</div>
+                    <p>Belum Ada.</p>
+                </div>
+                <div class="announcement-card">
+                    <h3>Lomba Melukis</h3>
+                    <div class="announcement-date"><i class="far fa-calendar"></i> 5 Maret 2024</div>
+                    <p>Belum Ada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Galeri Kegiatan</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kegiatan Belajar di Kelas">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1524178234883-043d5c3f3cf4?ixlib=rb-4.0.3&auto=format&fit=crop&w-600&q=80" alt="Kegiatan Olahraga">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Presentasi di Depan Kelas">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kegiatan Seni">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Bermain di Lapangan">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Upacara Bendera">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guru -->
+    <section id="teachers">
+        <div class="container">
+            <h2 class="section-title">Guru Kelas 5A</h2>
+            <div class="teachers">
+                <div class="teacher-card">
+                    <div class="teacher-img">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Ibu Siti Aminah">
+                    </div>
+                    <h3>Ibu Sri Utami, S.Pd.</h3>
+                    <p><strong>Wali Kelas / Guru Matematika</strong></p>
+                    <p>Pengalaman mengajar: 15 tahun</p>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-img">
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Budi Santoso">
+                    </div>
+                    <h3>Bapak Budi Santoso, M.Pd.</h3>
+                    <p><strong>Guru Bahasa Indonesia</strong></p>
+                    <p>Pengalaman mengajar: 12 tahun</p>
+                </div>
+                <d
